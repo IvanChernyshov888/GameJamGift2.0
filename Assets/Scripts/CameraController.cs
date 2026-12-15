@@ -33,8 +33,8 @@ public class CameraController : MonoBehaviour
         Vector3 move = new Vector3(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"), 0f);
         transform.position += move.normalized * panspeed * cam.orthographicSize * Time.deltaTime;
 
-        if (Input.GetMouseButtonDown(0)) {dragging = true; lastmouse = Input.mousePosition;}
-        if (Input.GetMouseButtonUp(0)) dragging = false;
+        if (Input.GetMouseButtonDown(1)) {dragging = true; lastmouse = Input.mousePosition;}
+        if (Input.GetMouseButtonUp(1)) dragging = false;
 
         if (dragging)
         {
@@ -43,11 +43,12 @@ public class CameraController : MonoBehaviour
             float unitPerPixel = cam.orthographicSize * 2f / Screen.height;
             Vector3 pos = transform.position - new Vector3(d.x, d.y, 0f) * unitPerPixel;
 
-            float halfWidth = cam.orthographicSize * cam.aspect;
+            float halfHeight = cam.orthographicSize;
+            float halfWidth = halfHeight * cam.aspect;
             float minX = leftEdge + halfWidth;
             float maxX = rightEdge - halfWidth;
-            float minY = downEdge + halfWidth;
-            float maxY = upEdge - halfWidth;
+            float minY = downEdge + halfHeight;
+            float maxY = upEdge - halfHeight;
 
             pos.x = (minX > maxX)
                 ? (leftEdge + rightEdge) * 0.5f

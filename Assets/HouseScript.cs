@@ -1,12 +1,8 @@
 using UnityEngine;
 
-public class Buildings 
+public class HouseScript : MonoBehaviour
 {
-    
-}
-
-public class GameManager : MonoBehaviour
-{
+    public GameManager gam;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +12,6 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        gam.wood += gam.woodPerSecond * Time.deltaTime;
     }
 }
