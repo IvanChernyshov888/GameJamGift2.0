@@ -7,6 +7,7 @@ public class Bildings
 {
     public string name;
     public float scorePerSec;
+    public float price;
     
 }
 
@@ -27,7 +28,7 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //wood += woodPerSecond * Time.deltaTime;
+        wood += woodPerSecond * Time.deltaTime;
         woodText.text = "" + wood;
         if (wood >= 10f)
         {
