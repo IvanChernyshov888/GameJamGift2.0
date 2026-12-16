@@ -105,3 +105,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ee4d84e4b05ab64f9b808b8a70ad7af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HouseScript
+  scorePerSecond: 3
+  Spr: {fileID: 9109126128929934983}

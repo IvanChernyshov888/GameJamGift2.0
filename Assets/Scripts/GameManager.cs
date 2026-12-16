@@ -5,11 +5,15 @@ using TMPro;
 
 public class Bildings 
 {
+    public string name;
+    public float scorePerSec;
     
 }
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
+
     public float wood;
     public TMP_Text woodText;
     public float woodPerSecond = 1;

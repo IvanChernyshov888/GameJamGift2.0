@@ -1,16 +1,16 @@
-using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class TilemapSystem : MonoBehaviour
 {
+    public static TilemapSystem Instance { get; private set; }
     public Tilemap tilemap;
     public GameObject house;
-    bool isReadyBuild = true;
+    public bool isReadyBuild;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        isReadyBuild = false;
     }
 
     // Update is called once per frame
@@ -25,6 +25,9 @@ public class TilemapSystem : MonoBehaviour
             if (isReadyBuild)
             {
                 Instantiate(house, mouseWorldpos, transform.rotation);
+            } else
+            {
+                return;
             }
         }
     }
