@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
+using UnityEngine.EventSystems; 
+using System.Collections.Generic;
 using TMPro;
 
 public class Bildings 
@@ -8,16 +9,17 @@ public class Bildings
     public string name;
     public float scorePerSec;
     public float price;
-    
+    public string function;
+
 }
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-
+    public List<Bildings> bildings = new List<Bildings>();
     public float wood;
     public TMP_Text woodText;
-    public float woodPerSecond = 1;
+    public float woodPerSecond = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
