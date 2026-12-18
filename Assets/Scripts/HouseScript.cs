@@ -12,7 +12,7 @@ public class HouseScript : MonoBehaviour
     void Start()
     {
         gam = FindFirstObjectByType<GameManager>();
-        gam.woodPerSecond += scorePerSecond;
+        //gam.woodPerSecond += scorePerSecond;
         //if ()
     }
 

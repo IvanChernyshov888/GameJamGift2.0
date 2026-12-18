@@ -3,14 +3,16 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems; 
 using System.Collections.Generic;
 using TMPro;
+using System;
 
+[Serializable]
 public class Bildings 
 {
     public string name;
     public float scorePerSec;
     public float price;
     public string function;
-
+    public Button but;
 }
 
 public class GameManager : MonoBehaviour
@@ -32,13 +34,22 @@ public class GameManager : MonoBehaviour
     {
         wood += woodPerSecond * Time.deltaTime;
         woodText.text = "" + wood;
-        if (wood >= 10f)
-        {
-            woodText.color = Color.green;
-        }
     }
 
+    void OnEnable()
+    {
 
+        //bildings[].but.onClick.AddListener();
+    }
 
+    void OnDisable()
+    {
+        //bildings[].but.onClick.AddListener();
+    }
+
+    void Buy()
+    {
+        
+    }
 
 }

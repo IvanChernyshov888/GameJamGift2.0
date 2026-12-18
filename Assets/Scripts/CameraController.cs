@@ -30,8 +30,8 @@ public class CameraController : MonoBehaviour
     {
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         cam.orthographicSize = Mathf.Clamp(cam.orthographicSize - scroll * zoomspeed, minzoom, maxzoom);
-        Vector3 move = new Vector3(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"), 0f);
-        transform.position += move.normalized * panspeed * cam.orthographicSize * Time.deltaTime;
+        //Vector3 move = new Vector3(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"), 0f);
+        //transform.position += move.normalized * panspeed * cam.orthographicSize * Time.deltaTime;
 
         if (Input.GetMouseButtonDown(1)) {dragging = true; lastmouse = Input.mousePosition;}
         if (Input.GetMouseButtonUp(1)) dragging = false;
