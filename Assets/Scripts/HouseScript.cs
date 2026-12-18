@@ -25,11 +25,11 @@ public class HouseScript : MonoBehaviour
         {
             if (!isSelected)
             {
-                Spr.color = Color.green;
+                //Spr.color = Color.green;
                 isSelected = true;
             } else
             {
-                Spr.color = Color.white;
+                //Spr.color = Color.white;
                 isSelected = false;
             }
         }

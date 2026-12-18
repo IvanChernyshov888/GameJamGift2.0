@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4274674717555090129, guid: d9bb943e20147284bb1160eabdd544cf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -108,7 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HouseScript
   scorePerSecond: 3
   Spr: {fileID: 9109126128929934983}
-  price: 0
+  price: 10
 --- !u!1 &7597371773822927213
 GameObject:
   m_ObjectHideFlags: 0
