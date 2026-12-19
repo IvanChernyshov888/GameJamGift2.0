@@ -6,6 +6,8 @@ using System.Collections.Generic;
 public class GameManagerOMG : MonoBehaviour
 {
     public List<GameObject> windowForGrow = new List<GameObject>();
+    public List<TMP_Text> priceText = new List<TMP_Text>();
+    public List<TMP_Text> prices = new List<TMP_Text>();
     public static GameManagerOMG Instance { get; private set; }
     public float money = 0f;
     public float moneyPerSec = 0f;
@@ -21,6 +23,6 @@ public class GameManagerOMG : MonoBehaviour
     {
         money += moneyPerSec * Time.deltaTime;
         int horse = Mathf.FloorToInt(money);
-        moneyText.text = "Подарков: " + horse;
+        moneyText.text = "Дерева: " + horse;
     }
 }
