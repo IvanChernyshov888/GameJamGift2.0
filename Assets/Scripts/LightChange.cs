@@ -21,7 +21,7 @@ public class LightChange : MonoBehaviour
 
         
         lig.intensity = Mathf.Lerp(0f, 1f, t);
-        
+        lig.color = Color.Lerp(Color.darkBlue, Color.white, t);
         if (mainCam != null)
         {
             mainCam.backgroundColor = Color.Lerp(Color.black, Color.white, t);

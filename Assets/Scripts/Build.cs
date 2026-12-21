@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class Build : MonoBehaviour
 {
@@ -7,7 +8,11 @@ public class Build : MonoBehaviour
     public Sprite sprite;
     public int level;
     public float price;
+    public TMP_Text priceText;
+    public TMP_Text nameText;
+    public string name;
     public float moneyPlus;
+    public float giftPlus;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,7 +23,8 @@ public class Build : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        priceText.text = price.ToString();
+        nameText.text = name;
     }
 
     public void Grow()
@@ -29,6 +35,7 @@ public class Build : MonoBehaviour
             spr.sprite = sprite;
             level += 1;
             omg.moneyPerSec += moneyPlus;
+            omg.giftPerSec += giftPlus;
             price *= 1.2f;
         }
     }

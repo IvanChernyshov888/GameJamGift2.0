@@ -15,7 +15,7 @@ public class MapObjectClick : MonoBehaviour, IPointerClickHandler
 
     void Update()
     {
-        gog.priceText[index].text = gog.prices[index].ToString();
+        //gog.priceText[index].text = gog.prices[index].ToString();
     }
 
     public void OnPointerClick(PointerEventData eventData)
