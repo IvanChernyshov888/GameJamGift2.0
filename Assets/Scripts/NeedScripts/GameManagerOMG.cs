@@ -17,6 +17,7 @@ public class GameManagerOMG : MonoBehaviour
     public TMP_Text moneyText;
     public TMP_Text giftText;
     private float craftProgress = 0f;
+    public bool isCraftingEnabled = true; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,8 +28,8 @@ public class GameManagerOMG : MonoBehaviour
     void Update()
     {
         money += moneyPerSec * Time.deltaTime;
-        float currentCost = giftPrice;
-        if (money >= giftPrice && giftPerSec != 0f)
+        //float currentCost = giftPrice;
+        if (isCraftingEnabled && money >= giftPrice && giftPerSec != 0f)
         {
             craftProgress += giftPerSec * Time.deltaTime;
 
@@ -43,5 +44,10 @@ public class GameManagerOMG : MonoBehaviour
         int moose = Mathf.FloorToInt(gifts);
         moneyText.text = "Дерева: " + horse;
         giftText.text = "Подарки: " + moose;
+    }
+
+    public void ToggleCrafting()
+    {
+        isCraftingEnabled = !isCraftingEnabled;
     }
 }
