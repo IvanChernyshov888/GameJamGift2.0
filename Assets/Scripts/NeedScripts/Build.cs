@@ -10,6 +10,7 @@ public class Build : MonoBehaviour
     public float price;
     public TMP_Text priceText;
     public TMP_Text nameText;
+    public TMP_Text levelText;
     public string name;
     public float moneyPlus;
     public float giftPlus;
@@ -23,8 +24,10 @@ public class Build : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        priceText.text = price.ToString();
+        int joy = Mathf.FloorToInt(price);
+        priceText.text = "Цена: " + joy;
         nameText.text = name;
+        levelText.text = "Уровень: " + level;
     }
 
     public void Grow()
