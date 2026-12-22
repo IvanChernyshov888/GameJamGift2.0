@@ -58,4 +58,6 @@ public class SceneSwitcher : MonoBehaviour
         goy.SetActive(false);
         isGoy = false;
     }
+
+    
 }

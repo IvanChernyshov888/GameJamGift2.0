@@ -14,6 +14,7 @@ public class GameManagerOMG : MonoBehaviour
     public static GameManagerOMG Instance { get; private set; }
     public GameObject winScreen;
     public GameObject tutScreen;
+    public GameObject gameOverScreen;
     bool isTut;
     public float money = 0f;
     public float gifts;
@@ -33,6 +34,7 @@ public class GameManagerOMG : MonoBehaviour
         money = 0f;
         //sprrr = GetComponent<Image>();
         lightScript = FindFirstObjectByType<LightChange>();
+        gameOverScreen.SetActive(false);
     }
 
     // Update is called once per frame
@@ -61,6 +63,10 @@ public class GameManagerOMG : MonoBehaviour
             winScreen.SetActive(true);
             Time.timeScale = 0f;
         }
+        if (lightScript.dayCount > 7 && gifts < giftWinPurpose)
+        {
+            gameOverScreen.SetActive(true);
+        }
     }
 
     public void ToggleCrafting()
@@ -68,7 +74,7 @@ public class GameManagerOMG : MonoBehaviour
         isCraftingEnabled = !isCraftingEnabled;
         if (isCraftingEnabled) 
         {
-            sprrr.color = new Color32(45, 142, 60, 255);
+            sprrr.color = Color.white;
         } else 
         {
             sprrr.color = Color.black;
