@@ -21,13 +21,10 @@ public class LightChange : MonoBehaviour
     {
         float cycleProgress = Time.time * speed;
         
-        // Значение от 0 (ночь) до 1 (день) и обратно
         float t = Mathf.PingPong(cycleProgress, 1f);
 
-        // Считаем дни: каждые 2.0f прогресса прибавляют 1 день
         dayCount = Mathf.FloorToInt(cycleProgress / 2f) + 1;
 
-        // Если наступил новый день — можно выполнить какое-то действие один раз
         if (dayCount != lastDay)
         {
             lastDay = dayCount;

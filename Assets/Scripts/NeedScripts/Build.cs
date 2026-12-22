@@ -39,7 +39,7 @@ public class Build : MonoBehaviour
             level += 1;
             omg.moneyPerSec += moneyPlus;
             omg.giftPerSec += giftPlus;
-            price *= 1.2f;
+            price *= 1.3f;
         }
     }
 }

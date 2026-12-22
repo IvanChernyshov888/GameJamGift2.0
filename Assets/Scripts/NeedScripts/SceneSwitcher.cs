@@ -1,23 +1,23 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneSwitcher : MonoBehaviour
 {
     public GameObject goy;
+    //public GameObject goyWin;
     bool isGoy;
-    // Переход по имени сцены
+    //bool isWin;
     public void LoadByName(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
     }
 
-    // Переход по индексу из списка сборки
     public void LoadByIndex(int buildIndex)
     {
         SceneManager.LoadScene(buildIndex);
     }
 
-    // Следующий уровень
     public void LoadNextScene()
     {
         int currentIndex = SceneManager.GetActiveScene().buildIndex;
@@ -45,6 +45,11 @@ public class SceneSwitcher : MonoBehaviour
                 isGoy = false;
             }
         }
+    }
+
+    public void Win()
+    {
+        
     }
 
     public void ContinueGame()

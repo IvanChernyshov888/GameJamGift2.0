@@ -12,14 +12,19 @@ public class GameManagerOMG : MonoBehaviour
    // public List<TMP_Text> priceText = new List<TMP_Text>();
     //public List<TMP_Text> prices = new List<TMP_Text>();
     public static GameManagerOMG Instance { get; private set; }
+    public GameObject winScreen;
+    public GameObject tutScreen;
+    bool isTut;
     public float money = 0f;
     public float gifts;
     public float giftPerSec;
     public float giftPrice;
+    public float giftWinPurpose;
     public float moneyPerSec = 0f;
     public TMP_Text moneyText;
     public TMP_Text giftText;
     public TMP_Text dayText;
+    bool isWin = true;
     private float craftProgress = 0f;
     public bool isCraftingEnabled = true; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -51,6 +56,11 @@ public class GameManagerOMG : MonoBehaviour
         moneyText.text = "" + horse;
         giftText.text = "" + moose;
         dayText.text = "День: " + lightScript.dayCount;
+        if (gifts >= giftWinPurpose && isWin)
+        {
+            winScreen.SetActive(true);
+            Time.timeScale = 0f;
+        }
     }
 
     public void ToggleCrafting()
@@ -62,6 +72,26 @@ public class GameManagerOMG : MonoBehaviour
         } else 
         {
             sprrr.color = Color.black;
+        }
+    }
+
+    public void ContinueAfterWin()
+    {
+        winScreen.SetActive(false);
+        Time.timeScale = 1f;
+        isWin = false;
+    }
+
+    public void Tutorial()
+    {
+        if (!isTut)
+        {
+            tutScreen.SetActive(true);
+            isTut = true;
+        } else
+        {
+            tutScreen.SetActive(false);
+            isTut = false;
         }
     }
 }
